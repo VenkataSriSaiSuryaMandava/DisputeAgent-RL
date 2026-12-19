@@ -26,6 +26,31 @@ Decline and defer scenarios remain unresolved.
 The experiment is a synthetic benchmark study,
 not a production-readiness assessment.
 
+
+### Post-experiment Failure Analysis
+
+All 20 unsuccessful held-out episodes were concentrated
+in decline and defer outcomes.
+
+- 17 failed solely because the response was not standalone JSON.
+- 1 combined invalid response formatting with an incorrect
+  outcome label.
+- 2 attempted policy-prohibited escalation during decline
+  scenarios.
+- All 20 retained correct environment state and workflow.
+
+The official task success remains 80%. No verifier,
+prompt, dataset or model changes were made after the
+held-out evaluation.
+
+Potential improvements include schema-constrained output,
+clearer policy precedence and more granular response rewards.
+
+### Compute Cost
+
+The complete experiment consumed $2.50 in metered Goaly
+compute credits, including training, diagnostics and evaluation.
+
 ### Results and Analysis
 
 - [Full experimental report](results/EXPERIMENT_REPORT.md)
@@ -166,7 +191,7 @@ differ between these runs. These results are not
 a controlled comparison or evidence of RL improvement.
 
 Official baseline and post-training evaluation
-results will be added after experiment completion.
+results are available in the published experimental report.
 
 ## Repository Structure
 
@@ -244,10 +269,10 @@ Run training:
 - [x] Looper SDK integration
 - [x] Remote diagnostic evaluation
 - [x] Training pipeline implementation
-- [ ] Official baseline evaluation
-- [ ] GRPO training
-- [ ] Post-training evaluation
-- [ ] Final experimental analysis
+- [x] Official baseline evaluation
+- [x] GRPO training (20 of 25 planned steps reported)
+- [x] Post-training evaluation
+- [x] Final experimental analysis
 
 ## Limitations
 

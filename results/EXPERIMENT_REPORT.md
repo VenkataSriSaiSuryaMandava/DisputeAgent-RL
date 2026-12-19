@@ -163,6 +163,57 @@ and checkpoint selection matter.
 - Add multi-seed evaluations and paired error analysis.
 - Improve checkpoint-reference handling and recovery.
 
+
+## Post-experiment Error Analysis
+
+All 20 unsuccessful trained-model episodes were inspected
+using the saved evaluation traces.
+
+| Failure type | Decline | Defer | Total |
+|---|---:|---:|---:|
+| Formatting only | 7 | 10 | 17 |
+| Formatting and incorrect outcome | 1 | 0 | 1 |
+| Policy violation | 2 | 0 | 2 |
+
+Eighteen responses contained explanatory prose outside
+the required standalone JSON object.
+
+One of those responses also incorrectly classified an
+expired transaction as defer rather than decline.
+
+Two decline episodes attempted escalation despite policy
+restrictions. The environment prevented incorrect state
+changes, and the verifier penalized the violations.
+
+All 20 unsuccessful episodes retained correct environment
+state and workflow.
+
+Under the existing verifier, 17 of the 20 failures were
+attributable solely to response-format noncompliance.
+
+Schema-constrained generation is a potential improvement,
+but its impact has not been experimentally validated.
+
+The official held-out task success remains 80%.
+No benchmark, verifier, prompt or model changes were
+made after inspecting the test failures.
+
+## Final Compute Cost
+
+| Usage | Quantity | Metered Cost |
+|---|---:|---:|
+| LoRA training tokens | 2,325,698 | $1.7443 |
+| Cached prefill tokens | 10,037,022 | $0.3011 |
+| Standard prefill tokens | 901,000 | $0.1352 |
+| Sampled tokens | 657,585 | $0.2696 |
+| Client fees | 5 clients | $0.0500 |
+| Total | | $2.5001 |
+
+The billing dashboard reported a rounded charge of $2.50.
+
+This represents metered platform usage, not engineering
+labor or estimated production deployment costs.
+
 ## Conclusion
 
 The experiment demonstrates that environment-grounded

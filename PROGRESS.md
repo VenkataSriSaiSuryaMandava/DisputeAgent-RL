@@ -1,5 +1,42 @@
 # DisputeAgent-RL — Project Progress
 
+
+## Current Status — Final Experiment
+
+The technical experiment and public deliverables are complete.
+
+- [x] Environment and benchmark implementation
+- [x] 52 passing regression tests
+- [x] Diagnostic evaluation
+- [x] Frozen baseline evaluation
+- [x] GRPO training: 20 of 25 planned steps reported
+- [x] Validation-based checkpoint selection
+- [x] Checkpoint recovery and inference
+- [x] Held-out post-training evaluation
+- [x] Automated results comparison
+- [x] Experimental report and GitHub publication
+- [x] Final failure classification
+- [x] Repository credential audit
+- [x] Final compute cost verification
+- [ ] Submission email to Goaly
+- [ ] Platform feedback email
+
+Final held-out task success: 80% (baseline: 60%).
+
+Final mean reward: 0.954 (baseline: 0.829).
+
+Total metered compute cost: $2.50.
+
+Training was interrupted after Step 20. The recovered
+checkpoint was evaluated without additional training.
+
+The entries below are historical development records.
+Earlier unchecked tasks, cost estimates and completion
+percentages are superseded by this final status.
+
+---
+
+
 ## Objective
 
 Train a policy-compliant payment dispute agent using
