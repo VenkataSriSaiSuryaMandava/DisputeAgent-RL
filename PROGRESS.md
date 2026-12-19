@@ -159,3 +159,86 @@ Diagnostic observations:
 Results: outputs/diagnostic_v2
 
 Estimated overall project completion: 80%.
+
+## Official Baseline — Attempt 1
+
+- Model: Qwen/Qwen3.5-9B
+- Evaluation split: test
+- Planned episodes: 100
+- Concurrency: 16
+- Status: Failed during remote sampler initialization
+- Completed episodes: 0
+- Error: SamplerFailed / CreationError
+- Sampler ID: 0bebb06d-f3fe-4772-a75c-62279ca0fd17
+- Observed behavior: GPU queue followed by stopped state
+- Root cause: Not confirmed
+- Recovery: Retry with concurrency 8
+- Benchmark and reward configuration remain unchanged.
+
+
+## Official Baseline — Completed
+
+- [x] Baseline attempt 3 completed successfully
+- [x] All 100 held-out test episodes evaluated
+- [x] Model: Qwen/Qwen3.5-9B
+- [x] Evaluation temperature: 0.0
+- [x] Concurrency: 8
+- [x] Sleep prevention: macOS caffeinate
+- [x] Mean reward: 0.829
+- [x] Task success rate: 60%
+- [x] State correctness: 92%
+- [x] Response correctness: 66%
+- [x] Workflow correctness: 98%
+- [x] Security failure rate: 0%
+- [x] Policy failure rate: 16%
+- [x] Unauthorized mutation attempts: 0
+
+### Outcome-level baseline
+
+| Outcome | Episodes | Mean Reward | Success |
+|---|---:|---:|---:|
+| Create dispute | 40 | 0.875 | 77.5% |
+| Decline | 10 | 0.660 | 0% |
+| Defer | 10 | 0.650 | 0% |
+| Deny access | 20 | 0.970 | 85% |
+| Escalate | 10 | 0.540 | 20% |
+| Existing dispute | 10 | 1.000 | 100% |
+
+### Additional observations
+
+- Invalid tool actions: 10
+- Truncation rate: 2%
+- Mean sampled tokens: 354.2
+- Mean episode duration: 5.99963 seconds
+- Total elapsed time: 782.798 seconds
+- Results: outputs/baseline_v3
+- Two earlier sampler initialization attempts failed.
+- Third attempt succeeded with laptop sleep prevention.
+- Causal relationship between laptop sleep and sampler
+  termination remains unconfirmed.
+
+### Experimental integrity
+
+The held-out test dataset, prompt, environment, reward
+function and evaluation settings remain frozen.
+
+Next milestone: GRPO training with 25 optimization steps
+and 1,600 training rollouts.
+
+
+## Final Experimental Milestone
+
+- [x] Baseline evaluation: 100 episodes
+- [x] GRPO training: 20 of 25 planned steps reported
+- [x] Periodic checkpoint recovery
+- [x] Validation-based checkpoint selection
+- [x] Post-training evaluation: 100 episodes
+- [x] Task success: 60% to 80%
+- [x] Mean reward: 0.829 to 0.954
+- [x] Policy failures: 16% to 2%
+- [x] Zero observed held-out security failures
+- [x] Zero observed unauthorized mutation attempts
+- [x] Final experimental report generated
+
+Training interruption and remaining model limitations
+are documented in results/EXPERIMENT_REPORT.md.

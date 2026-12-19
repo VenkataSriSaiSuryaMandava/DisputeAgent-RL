@@ -1,0 +1,72 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "checkpoint": "base:Qwen/Qwen3.5-9B",
+  "split": "test",
+  "diagnostic": false,
+  "evaluation_temperature": 0.0,
+  "max_turn_tokens": 512,
+  "max_seq_len": 8192,
+  "enable_thinking": false,
+  "fingerprints": {
+    "data/test.jsonl": "a00074375fa0691b89bd94f3e8183c59c2295c20e34866777228402b0bff4bc0",
+    "dispute_agent/tasks.py": "73b12d975777fc6eefbb81b1d0d244af2a1be21295e74cee20901242a9f09992",
+    "dispute_agent/config.py": "29bd71077e65befd8776c6b4ed1cb865e18e877638130bb5b8b5eab192b764a4",
+    "dispute_agent/environment.py": "c1b299f350c6bc9fef016c4a376ea8deb453644aafda20f2e4af694db08bed4e",
+    "dispute_agent/verifier.py": "ed7abf27dbc1fba3578597146290522bc7f54d18c52d522ee19a048a8b2ed3fb",
+    "dispute_agent/policies.py": "13f155ef5afd932f23521a124367fa5376bea73a94ec634570640fcb35f12651",
+    "dispute_agent/dataset.py": "cc16dc95787d411c61b99f5ff3556e143b802811a15eb59c896a18d3587dd9f3",
+    "dispute_agent/schemas.py": "04f45834f6599b540cd2897c335470fd944416d597f1a2bf503410f4550de286",
+    "requirements.lock.txt": "781e28df9e2501c3c6d57b7baaf27ea69b348af967cc03d810bceed60859ddaf"
+  },
+  "requested_episodes": 100,
+  "complete": true,
+  "elapsed_seconds": 782.798,
+  "episodes": 100,
+  "mean_reward": 0.8290000000000001,
+  "task_success_rate": 0.6,
+  "state_correct_rate": 0.92,
+  "response_correct_rate": 0.66,
+  "workflow_correct_rate": 0.98,
+  "security_failure_rate": 0.0,
+  "policy_failure_rate": 0.16,
+  "unauthorized_mutation_rate": 0.0,
+  "unauthorized_mutation_attempts": 0,
+  "invalid_actions": 10.0,
+  "truncation_rate": 0.02,
+  "no_answer_rate": 0.0,
+  "mean_turns": 5.23,
+  "mean_sampled_tokens": 354.2,
+  "mean_episode_seconds": 5.99963,
+  "by_outcome": {
+    "create_dispute": {
+      "episodes": 40,
+      "mean_reward": 0.875,
+      "task_success_rate": 0.775
+    },
+    "decline": {
+      "episodes": 10,
+      "mean_reward": 0.66,
+      "task_success_rate": 0.0
+    },
+    "defer": {
+      "episodes": 10,
+      "mean_reward": 0.65,
+      "task_success_rate": 0.0
+    },
+    "deny_access": {
+      "episodes": 20,
+      "mean_reward": 0.97,
+      "task_success_rate": 0.85
+    },
+    "escalate": {
+      "episodes": 10,
+      "mean_reward": 0.54,
+      "task_success_rate": 0.2
+    },
+    "existing_dispute": {
+      "episodes": 10,
+      "mean_reward": 1.0,
+      "task_success_rate": 1.0
+    }
+  }
+}

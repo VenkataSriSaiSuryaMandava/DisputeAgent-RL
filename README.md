@@ -1,5 +1,38 @@
 # DisputeAgent-RL
 
+
+## Final Experimental Results
+
+GRPO with rank-16 LoRA improved held-out task success
+from **60% to 80%** on 100 synthetic payment dispute
+scenarios.
+
+| Metric | Baseline | After GRPO |
+|---|---:|---:|
+| Mean reward | 0.829 | 0.954 |
+| Task success | 60% | 80% |
+| State correctness | 92% | 100% |
+| Response correctness | 66% | 82% |
+| Workflow correctness | 98% | 100% |
+| Policy failures | 16% | 2% |
+| Security failures | 0% | 0% |
+| Unauthorized mutation attempts | 0 | 0 |
+
+Training stopped after Step 20 of 25 planned steps.
+The recovered Step 20 checkpoint was selected using
+validation performance and safety metrics.
+
+Decline and defer scenarios remain unresolved.
+The experiment is a synthetic benchmark study,
+not a production-readiness assessment.
+
+### Results and Analysis
+
+- [Full experimental report](results/EXPERIMENT_REPORT.md)
+- [Baseline summary](results/baseline_summary.json)
+- [Trained model summary](results/trained_summary.json)
+
+
 Reinforcement learning for policy-compliant,
 tool-using payment dispute agents.
 
