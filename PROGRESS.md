@@ -137,3 +137,25 @@ Training-specific pricing remains unverified.
 - Checkpoint names resolve only after readiness.
 - Checkpoint readiness should be awaited by ID.
 
+
+## Revised Remote Diagnostics — Completed
+
+- [x] All three diagnostic episodes completed
+- [x] Mean reward: 1.0
+- [x] Task success: 100%
+- [x] Response correctness: 100%
+- [x] Workflow correctness: 100%
+- [x] Security failures: 0
+- [x] Unauthorized mutation attempts: 0
+- [x] Git implementation snapshot: 1d6ddac
+
+Diagnostic observations:
+- Invalid tool actions: 1
+- Mean sampled tokens: 191.33
+- Mean episode duration: 6.099 seconds
+- Total elapsed time: 969.406 seconds
+- GPU allocation introduced significant waiting time.
+
+Results: outputs/diagnostic_v2
+
+Estimated overall project completion: 80%.
